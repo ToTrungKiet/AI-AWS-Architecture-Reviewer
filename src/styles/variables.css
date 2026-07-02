@@ -1,0 +1,65 @@
+/**
+ * CSS Custom Properties (Design Tokens)
+ * Mirrors the MUI theme tokens for use in plain CSS contexts.
+ * Based on: docs/specification/05_UI_UX_Guidelines.md
+ */
+
+:root {
+  /* Brand */
+  --color-primary: #FF9900;
+  --color-primary-light: #FFB74D;
+  --color-primary-dark: #E88500;
+  --color-secondary: #232F3E;
+  --color-secondary-light: #37475A;
+
+  /* Background */
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+
+  /* Text */
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #64748B;
+  --color-text-disabled: #94A3B8;
+
+  /* Status */
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-info: #3B82F6;
+
+  /* Border */
+  --color-border: #E2E8F0;
+  --color-border-light: #F1F5F9;
+
+  /* Spacing (8px base) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+
+  /* Border Radius */
+  --radius-button: 12px;
+  --radius-card: 16px;
+  --radius-input: 12px;
+  --radius-dialog: 20px;
+
+  /* Layout */
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 80px;
+  --header-height: 64px;
+  --content-max-width: 1200px;
+  --page-max-width: 1440px;
+
+  /* Shadows */
+  --shadow-card: 0px 1px 3px rgba(0, 0, 0, 0.06), 0px 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-dropdown: 0px 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-modal: 0px 8px 32px rgba(0, 0, 0, 0.12);
+
+  /* Animation */
+  --transition-fast: 150ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 300ms ease;
+}
