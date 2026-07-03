@@ -67,7 +67,7 @@ const RecommendationList = ({ recommendations }) => {
                       <Typography variant="body2" color="text.secondary" fontWeight={600} gutterBottom>
                         {t('report.issueDesc')}
                       </Typography>
-                      <Typography variant="body2" lineHeight={1.6}>
+                      <Typography variant="body2" sx={{ lineHeight: 1.6 }}>
                         {rec.description}
                       </Typography>
                     </Grid>

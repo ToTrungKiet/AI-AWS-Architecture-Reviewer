@@ -41,9 +41,9 @@ const QuickActions = () => {
   ];
 
   return (
-    <Grid container spacing={3}>
+    <Grid container spacing={2}>
       {actions.map((action, index) => (
-        <Grid size={{ xs: 12, md: 4 }} key={index}>
+        <Grid item xs={12} md={4} key={index}>
           <Card
             onClick={() => navigate(action.path)}
             sx={{
@@ -62,7 +62,7 @@ const QuickActions = () => {
               },
             }}
           >
-            <CardContent sx={{ p: 3, display: 'flex', alignItems: 'center', gap: 2 }}>
+            <CardContent sx={{ p: 2.5, display: 'flex', alignItems: 'center', gap: 1.5 }}>
               <Box
                 sx={{
                   display: 'flex',

@@ -52,7 +52,7 @@ const SystemStatus = () => {
           {SYSTEM_STATUS.map((service) => {
             const config = configMap[service.status] || configMap.operational;
             return (
-              <Grid size={{ xs: 12 }} key={service.name}>
+              <Grid item xs={12} key={service.name}>
                 <Box
                   sx={{
                     display: 'flex',

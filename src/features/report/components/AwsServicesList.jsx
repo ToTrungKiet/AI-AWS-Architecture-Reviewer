@@ -49,7 +49,7 @@ const AwsServicesList = ({ services }) => {
                     <Typography variant="body2" fontWeight={700}>{svc.name}</Typography>
                     <Chip label={t('report.detected')} size="small" color="success" variant="outlined" sx={{ height: 18, fontSize: '0.65rem' }} />
                   </Box>
-                  <Typography variant="caption" color="text.secondary" lineHeight={1.5} display="block">
+                  <Typography variant="caption" color="text.secondary" display="block" sx={{ lineHeight: 1.5 }}>
                     {svc.role}
                   </Typography>
                 </Box>

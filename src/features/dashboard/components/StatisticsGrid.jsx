@@ -52,9 +52,9 @@ const StatisticsGrid = ({ stats, isLoading }) => {
   ];
 
   return (
-    <Grid container spacing={3}>
+    <Grid container spacing={2}>
       {data.map((stat) => (
-        <Grid size={{ xs: 12, sm: 6, lg: 3 }} key={stat.id}>
+        <Grid item xs={12} sm={6} lg={3} key={stat.id}>
           <StatCard
             title={t(`dashboard.${stat.id}Reviews`) || stat.title}
             value={isLoading ? '-' : stat.value}

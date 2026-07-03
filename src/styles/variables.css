@@ -6,31 +6,32 @@
 
 :root {
   /* Brand */
-  --color-primary: #FF9900;
-  --color-primary-light: #FFB74D;
-  --color-primary-dark: #E88500;
-  --color-secondary: #232F3E;
-  --color-secondary-light: #37475A;
+  --color-primary: #B89422;
+  --color-primary-light: #D6B75C;
+  --color-primary-dark: #8A7018;
+  --color-secondary: #2A2E35;
+  --color-secondary-light: #3F4552;
 
   /* Background */
-  --color-bg: #F8FAFC;
+  --color-bg: #F7F3E8;
+  --color-surface: #F2EEE5;
+
+  /* Brand */
+  --color-primary: #B08C36; /* antique gold (used sparingly for accents) */
+  --color-ivory: #F3EFE6; /* warm ivory background */
+  --color-charcoal: #171717; /* deep charcoal text */
+  --color-olive: #77735B; /* muted olive accents */
+  --color-oxblood: #6E2831; /* dark oxblood accent */
+  --color-border-soft: #D6CFC2; /* soft beige border */
+
+  /* Background */
+  --color-bg: #F3EFE6;
   --color-surface: #FFFFFF;
 
   /* Text */
-  --color-text-primary: #0F172A;
-  --color-text-secondary: #64748B;
-  --color-text-disabled: #94A3B8;
-
-  /* Status */
-  --color-success: #22C55E;
-  --color-warning: #F59E0B;
-  --color-error: #EF4444;
-  --color-info: #3B82F6;
-
-  /* Border */
-  --color-border: #E2E8F0;
-  --color-border-light: #F1F5F9;
-
+  --color-text-primary: #171717;
+  --color-text-secondary: #77735B;
+  --color-text-disabled: #A69E92;
   /* Spacing (8px base) */
   --space-1: 8px;
   --space-2: 16px;
@@ -41,10 +42,10 @@
   --space-8: 64px;
 
   /* Border Radius */
-  --radius-button: 12px;
-  --radius-card: 16px;
-  --radius-input: 12px;
-  --radius-dialog: 20px;
+  --radius-button: 6px;
+  --radius-card: 6px;
+  --radius-input: 6px;
+  --radius-dialog: 8px;
 
   /* Layout */
   --sidebar-width: 260px;

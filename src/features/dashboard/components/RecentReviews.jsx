@@ -59,9 +59,9 @@ const RecentReviews = ({ reviews = [], isLoading }) => {
   const { t, currentLanguage } = useLanguage();
   const columns = getColumns(t);
 
-  const renderRow = (row) => (
+  const renderRow = (row, index) => (
     <TableRow
-      key={row.id}
+      key={row.reviewId ?? row.id ?? row.name ?? index}
       hover
       sx={{ '&:last-child td': { border: 0 } }}
     >

@@ -100,9 +100,9 @@ const HistoryTable = ({
                 </TableCell>
               </TableRow>
             ) : (
-              reviews.map((review) => (
+              reviews.map((review, index) => (
                 <HistoryTableRow
-                  key={review.id}
+                  key={review.reviewId ? `history-row-${review.reviewId}` : `history-row-${review.id ?? index}`}
                   review={review}
                   onDelete={onDelete}
                   onView={onView}

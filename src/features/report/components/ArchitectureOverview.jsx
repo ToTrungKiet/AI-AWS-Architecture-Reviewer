@@ -51,7 +51,7 @@ const ArchitectureOverview = ({ meta }) => {
 
           {/* Metadata */}
           <Grid size={{ xs: 12, md: 7 }}>
-            <Typography variant="body1" color="text.secondary" lineHeight={1.7} sx={{ mb: 3 }}>
+            <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.7, mb: 3 }}>
               {meta.architectureDescription}
             </Typography>
 

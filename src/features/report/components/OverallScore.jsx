@@ -58,7 +58,7 @@ const OverallScore = ({ score, description }) => {
               justifyContent: 'center',
             }}
           >
-            <Typography variant="h3" fontWeight={800} color={`${grade.color}.main`} lineHeight={1}>
+            <Typography variant="h3" fontWeight={800} color={`${grade.color}.main`} sx={{ lineHeight: 1 }}>
               {score}
             </Typography>
             <Typography variant="caption" color="text.secondary">/ 100</Typography>

@@ -43,7 +43,7 @@ const AIAnalysisSummary = ({ summary }) => {
         <Typography variant="body2" color="text.secondary" fontWeight={600} gutterBottom>
           {t('report.overallAssessment')}
         </Typography>
-        <Typography variant="body1" color="text.primary" lineHeight={1.7}>
+        <Typography variant="body1" color="text.primary" sx={{ lineHeight: 1.7 }}>
           {summary.assessment}
         </Typography>
       </Box>

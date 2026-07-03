@@ -18,7 +18,7 @@ const ListGroup = ({ title, icon, items, iconColor }) => (
       {items.map((item, i) => (
         <Box key={i} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
           <Box sx={{ mt: 0.75, width: 4, height: 4, borderRadius: '50%', bgcolor: iconColor, flexShrink: 0 }} />
-          <Typography variant="body2" color="text.secondary" lineHeight={1.5}>{item}</Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.5 }}>{item}</Typography>
         </Box>
       ))}
     </Box>
