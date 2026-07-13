@@ -6,32 +6,32 @@
 
 export const COLORS = {
   // Brand
-  PRIMARY: '#FF9900',       // AWS Orange — buttons, highlights, active menu
-  SECONDARY: '#232F3E',     // AWS Navy — header, sidebar, titles
+  PRIMARY: '#B08C36',       // Antique Gold — buttons, highlights, active menu
+  SECONDARY: '#5C1128',     // Deep Burgundy — header, sidebar, titles
 
   // Background
-  BACKGROUND: '#F8FAFC',    // Application background
-  SURFACE: '#FFFFFF',       // Cards, tables, forms
+  BACKGROUND: '#1A110D',    // Application background
+  SURFACE: '#251A17',       // Cards, tables, forms
 
   // Status
   SUCCESS: '#22C55E',       // Completed status
-  WARNING: '#F59E0B',       // Pending status
+  WARNING: '#D4AF37',       // Gold accent for warnings / highlights
   ERROR: '#EF4444',         // Failed / validation errors
-  INFO: '#3B82F6',          // Processing / info
+  INFO: '#697D95',          // Silver-blue info accent
 
   // Text
-  TEXT_PRIMARY: '#0F172A',
-  TEXT_SECONDARY: '#64748B',
-  TEXT_DISABLED: '#94A3B8',
+  TEXT_PRIMARY: '#111827',
+  TEXT_SECONDARY: '#6B7280',
+  TEXT_DISABLED: '#9CA3AF',
 
   // Dark Mode
-  DARK_BACKGROUND: '#0F172A',
-  DARK_SURFACE: '#1E293B',
+  DARK_BACKGROUND: '#0E1115',
+  DARK_SURFACE: '#181E24',
   DARK_TEXT: '#F8FAFC',
 
   // Border
-  BORDER: '#E2E8F0',
-  BORDER_LIGHT: '#F1F5F9',
+  BORDER: '#D1D5DB',
+  BORDER_LIGHT: '#E5E7EB',
 };
 
 /**

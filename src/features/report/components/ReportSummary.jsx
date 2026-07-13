@@ -9,7 +9,8 @@ import StatusBadge from '../../../components/StatusBadge/StatusBadge';
 import { useLanguage } from '../../../contexts/LanguageContext';
 import { formatDateTime } from '../../../utils/formatters';
 
-const RISK_COLORS = { LOW: 'success', MEDIUM: 'warning', HIGH: 'error' };
+const RISK_COLORS = { LOW: 'success', MEDIUM: 'warning', HIGH: 'error', CRITICAL: 'error' };
+
 
 const MetaRow = ({ label, value }) => (
   <Grid container spacing={2} sx={{ py: 1.25, alignItems: 'center' }}>
@@ -34,17 +35,18 @@ const MetaRow = ({ label, value }) => (
 const ReportSummary = ({ meta }) => {
   const { t, currentLanguage } = useLanguage();
   const leftRows = [
-    { label: t('history.colId'), value: meta.reviewId },
-    { label: t('report.architecture'), value: meta.architectureName },
-    { label: t('report.fileName'), value: meta.fileName },
-    { label: t('report.reportVersion'), value: meta.reportVersion },
+    { label: t('history.colId'), value: meta?.reviewId || 'N/A' },
+    { label: t('report.architecture'), value: meta?.architectureName || 'N/A' },
+    { label: t('report.fileName'), value: meta?.fileName || 'N/A' },
+    { label: t('report.reportVersion'), value: meta?.reportVersion || 'N/A' },
   ];
   const rightRows = [
-    { label: t('report.reviewDate'), value: formatDateTime(meta.reviewDate, currentLanguage) },
-    { label: t('report.generatedDate'), value: formatDateTime(meta.generatedDate, currentLanguage) },
-    { label: t('history.colStatus'), value: <StatusBadge status={meta.overallStatus} /> },
-    { label: t('report.riskLevel'), value: <Chip label={t(`risk.${meta.riskLevel.toLowerCase()}`)} color={RISK_COLORS[meta.riskLevel] || 'default'} size="small" sx={{ fontWeight: 700 }} /> },
+    { label: t('report.reviewDate'), value: formatDateTime(meta?.reviewDate, currentLanguage) },
+    { label: t('report.generatedDate'), value: formatDateTime(meta?.generatedDate, currentLanguage) },
+    { label: t('history.colStatus'), value: <StatusBadge status={meta?.overallStatus || meta?.status} /> },
   ];
+
+
 
   return (
     <Card sx={{ borderRadius: 4, border: '1px solid', borderColor: 'divider', boxShadow: 'none' }}>

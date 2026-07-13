@@ -78,12 +78,16 @@ const useUpload = () => {
     abortControllerRef.current = new AbortController();
 
     try {
-      const response = await uploadDiagram(file, (progressEvent) => {
-        if (progressEvent.total) {
-          const pct = Math.round((progressEvent.loaded * 100) / progressEvent.total);
-          setProgress(pct);
-        }
-      }, abortControllerRef.current.signal);
+      const response = await uploadDiagram(
+        file,
+        (progressEvent) => {
+          if (progressEvent.total) {
+            const pct = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+            setProgress(pct);
+          }
+        },
+        abortControllerRef.current.signal
+      );
 
       setProgress(100);
       setStatus(UPLOAD_STATUS.COMPLETED);

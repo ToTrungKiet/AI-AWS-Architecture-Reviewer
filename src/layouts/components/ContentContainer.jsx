@@ -7,14 +7,15 @@ const ContentContainer = ({ children }) => {
       sx={{
         flexGrow: 1,
         width: '100%',
-        maxWidth: 1440,
+        maxWidth: 1280,
         mx: 'auto',
-        p: { xs: 2, md: 3, lg: 4 }, // Responsive padding: 16px mobile, 24px tablet, 32px desktop
-        display: 'flex',
-        flexDirection: 'column',
+        p: { xs: 2, md: 3, lg: 3 }, // Responsive padding: 16px mobile, 24px tablet, 24px desktop
+        display: 'grid',
+        gridTemplateColumns: '1fr',
+        gap: { xs: 2, md: 2.5 },
       }}
     >
-      <Box sx={{ maxWidth: 1200, width: '100%', mx: 'auto' }}>
+      <Box sx={{ maxWidth: 1080, width: '100%', mx: 'auto' }}>
         {children}
       </Box>
     </Box>

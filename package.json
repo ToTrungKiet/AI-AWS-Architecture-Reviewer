@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "start:mock-api": "node mock-api.cjs",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"

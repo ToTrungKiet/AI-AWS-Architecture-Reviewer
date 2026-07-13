@@ -9,32 +9,43 @@ import { formatDuration } from '../../../utils/formatters';
 import { getReviewStatus, getReviewById } from '../../../services/progress/progressService';
 
 /**
- * Mapping from API currentStep string to WORKFLOW_STEPS index.
- * API returns values like: "upload", "s3_input", "eventbridge", "step_functions",
- * "extraction", "bedrock_analysis", "pdf_gen", "s3_report", "dynamodb", "sns", "completed"
+ * Mapping from API currentStep / status string to WORKFLOW_STEPS index.
+ * Covers both old pipeline steps and new status-based workflow stages.
  */
 const STEP_ID_MAP = {
+  // classic currentStep values
   upload: 0,
+  uploaded: 0,
   s3_input: 1,
   s3input: 1,
+  processing: 1,
   eventbridge: 2,
   step_functions: 3,
   stepfunctions: 3,
   extraction: 4,
+  extracting: 4,
+  cost_estimating: 4,
+  costestimating: 4,
   bedrock_analysis: 5,
   bedrockanalysis: 5,
   bedrock: 5,
+  analyzing: 5,
+  analyzed: 5,
   pdf_gen: 6,
   pdfgen: 6,
+  generating_report: 6,
+  generatingreport: 6,
   s3_report: 7,
   s3report: 7,
+  report_generated: 7,
+  reportgenerated: 7,
   dynamodb: 8,
   sns: 9,
   completed: 10,
 };
 
 const POLL_INTERVAL_MS = 5000; // poll every 5 seconds
-const TERMINAL_STATUSES = ['completed', 'failed', 'COMPLETED', 'FAILED'];
+
 
 /**
  * useReviewProgress — central state for the Review Progress feature.
@@ -86,8 +97,8 @@ const useReviewProgress = () => {
         setElapsedSeconds(data.elapsedTime);
       }
 
-      // Map currentStep string to WORKFLOW_STEPS index
-      const stepKey = (data.currentStep || '').toLowerCase().replace(/-/g, '_');
+      // Map currentStep string to WORKFLOW_STEPS index; fallback to status string
+      const stepKey = ((data.currentStep || data.status) || '').toLowerCase().replace(/-/g, '_');
       const mappedIndex = STEP_ID_MAP[stepKey];
       if (mappedIndex !== undefined) {
         setActiveIndex(mappedIndex);
@@ -100,7 +111,7 @@ const useReviewProgress = () => {
 
       // Handle terminal states
       const status = (data.status || '').toLowerCase();
-      if (status === 'completed') {
+      if (status === 'completed' || status === 'report_generated') {
         setIsCompleted(true);
         setProgressPercent(100);
         setActiveIndex(WORKFLOW_STEPS.length - 1);
