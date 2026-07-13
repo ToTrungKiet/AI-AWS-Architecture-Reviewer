@@ -188,37 +188,6 @@ const Header = ({ onMenuClick }) => {
             },
           }}
         >
-          <Button
-            variant="outlined"
-            color="primary"
-            size="small"
-            onClick={() =>
-              changeLanguage(
-                currentLanguage === 'vi'
-                  ? 'en'
-                  : 'vi'
-              )
-            }
-            sx={{
-              minWidth: 60,
-
-              fontFamily:
-                headerDisplayFont,
-
-              fontWeight: 700,
-
-              letterSpacing:
-                '-0.01em',
-
-              textTransform:
-                'uppercase',
-            }}
-          >
-            {currentLanguage === 'vi'
-              ? 'EN'
-              : 'VI'}
-          </Button>
-
           <IconButton
             color="inherit"
             onClick={toggleTheme}

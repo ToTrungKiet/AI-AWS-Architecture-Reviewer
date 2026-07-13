@@ -16,6 +16,7 @@ import StatusBadge from '../../../components/StatusBadge/StatusBadge';
 import ReviewScore from './ReviewScore';
 import { useLanguage } from '../../../contexts/LanguageContext';
 import { formatDate } from '../../../utils/formatters';
+import { getReportDetail } from '../../../services/report/reportService';
 
 
 /**
@@ -30,6 +31,44 @@ const HistoryTableRow = ({ review, onDelete, onView }) => {
 
   const handleMenuOpen = (e) => { e.stopPropagation(); setAnchorEl(e.currentTarget); };
   const handleMenuClose = () => setAnchorEl(null);
+
+  let initialPdfUrl =
+    review?.pdfDownloadUrl ||
+    review?.pdfReportUrl ||
+    review?.reportUrl ||
+    review?.downloadUrl ||
+    null;
+
+  const canDownloadPdf = Boolean(
+    (review.status === 'COMPLETED' || review.status === 'REPORT_GENERATED' || review.status === 'ANALYZED')
+  );
+
+  const handleDownloadPdf = async (e) => {
+    e.stopPropagation();
+    try {
+      let pdfUrl = initialPdfUrl;
+      
+      if (!pdfUrl && review?.id) {
+        const detail = await getReportDetail(review.id);
+        pdfUrl =
+          detail?.pdfDownloadUrl ||
+          detail?.pdfReportUrl ||
+          detail?.reportUrl ||
+          detail?.downloadUrl ||
+          null;
+      }
+      
+      if (!pdfUrl) {
+        alert("PDF chưa sẵn sàng để tải xuống.");
+        return;
+      }
+      
+      window.open(pdfUrl, "_blank", "noopener,noreferrer");
+    } catch (error) {
+      console.error("Failed to download PDF:", error);
+      alert("Không thể tải PDF. Vui lòng thử lại sau.");
+    }
+  };
 
   return (
     <TableRow
@@ -97,12 +136,15 @@ const HistoryTableRow = ({ review, onDelete, onView }) => {
             </span>
           </Tooltip>
 
-          <Tooltip title={t('common.downloadPdf') || "Download PDF"}>
+
+
+          <Tooltip title={canDownloadPdf ? (t('common.downloadPdf') || "Download PDF") : (t('common.pdfNotReady') || "PDF chưa sẵn sàng")}>
             <span>
               <IconButton
                 size="small"
-                disabled={review.status !== 'COMPLETED'}
-                sx={{ color: 'text.secondary' }}
+                onClick={handleDownloadPdf}
+                disabled={!canDownloadPdf}
+                sx={{ color: canDownloadPdf ? 'primary.main' : 'text.secondary' }}
                 aria-label={`Download PDF for ${review.id}`}
               >
                 <DownloadIcon fontSize="small" />

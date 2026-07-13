@@ -13,7 +13,12 @@ import { useLanguage } from '../../../contexts/LanguageContext';
  */
 const OverallScore = ({ score, description }) => {
   const { t } = useLanguage();
-  const grade = getScoreGrade(score);
+  const getGrade = (s) => {
+    if (s >= 80) return { label: 'Tốt', color: 'success' };
+    if (s >= 60) return { label: 'Cần cải thiện', color: 'warning' };
+    return { label: 'Rủi ro', color: 'error' };
+  };
+  const grade = getGrade(score);
 
   return (
     <Card
@@ -66,7 +71,7 @@ const OverallScore = ({ score, description }) => {
         </Box>
 
         <Chip
-          label={t(`score.${grade.key}`)}
+          label={grade.label}
           color={grade.color}
           sx={{ fontWeight: 700, fontSize: '0.9rem', px: 2, borderRadius: 2 }}
         />

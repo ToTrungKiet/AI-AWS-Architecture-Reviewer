@@ -53,7 +53,7 @@ const HistoryFilters = ({ filters, onFilterChange, onReset, visible }) => {
             >
               {FILTER_STATUSES.map((s) => (
                 <MenuItem key={s} value={s}>
-                  {s === 'All' ? t('history.allStatuses') : s.charAt(0) + s.slice(1).toLowerCase()}
+                  {s === 'All' ? t('history.allStatuses') : (s.charAt(0) + (s.slice(1) || '').replace(/_/g, ' ').toLowerCase())}
                 </MenuItem>
               ))}
             </Select>

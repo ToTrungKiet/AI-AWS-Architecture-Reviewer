@@ -13,18 +13,13 @@ const getNestedValue = (obj, path) =>
 
 export const LanguageProvider = ({ children }) => {
   const [currentLanguage, setCurrentLanguage] = useState(() => {
-    const savedLanguage = localStorage.getItem('app_language');
-    if (savedLanguage && (savedLanguage === 'en' || savedLanguage === 'vi')) {
-      return savedLanguage;
-    }
-    return 'en';
+    localStorage.setItem('app_language', 'vi');
+    return 'vi';
   });
 
   const changeLanguage = useCallback((language) => {
-    if (language === 'en' || language === 'vi') {
-      setCurrentLanguage(language);
-      localStorage.setItem('app_language', language);
-    }
+    setCurrentLanguage('vi');
+    localStorage.setItem('app_language', 'vi');
   }, []);
 
   /**

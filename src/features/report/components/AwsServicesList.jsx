@@ -9,54 +9,85 @@ import CloudIcon from '@mui/icons-material/Cloud';
 import { useLanguage } from '../../../contexts/LanguageContext';
 
 const getServiceIcon = () => {
-  // Placeholder icon mapping. In a real app, use official AWS SVG icons.
-  return <CloudIcon sx={{ fontSize: 32, color: 'primary.main' }} />;
+  return <CloudIcon sx={{ fontSize: 24, color: 'primary.main' }} />;
+};
+
+const formatConfidence = (value) => {
+  const numberValue = Number(value);
+  if (!Number.isFinite(numberValue)) return 'N/A';
+  if (numberValue <= 1) return `${Math.round(numberValue * 100)}%`;
+  return `${Math.round(numberValue)}%`;
 };
 
 /**
  * AwsServicesList
- * Renders a grid of AWS services detected in the diagram.
+ * Renders a list of AWS services detected in the diagram.
  */
 const AwsServicesList = ({ services }) => {
   const { t } = useLanguage();
+  const safeServices = Array.isArray(services) ? services : [];
+
   return (
-    <Card sx={{ borderRadius: 4, border: '1px solid', borderColor: 'divider', boxShadow: 'none' }}>
+    <Card sx={{ borderRadius: 4, border: '1px solid', borderColor: 'divider', boxShadow: 'none', height: '100%' }}>
       <CardContent sx={{ p: { xs: 3, md: 4 } }}>
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
-          <Typography variant="h6" fontWeight={700}>{t('report.detectedAwsServices')}</Typography>
-          <Chip label={`${services.length} ${t('common.totalServices')}`} size="small" sx={{ fontWeight: 600 }} />
+          <Typography variant="h6" fontWeight={700}>{t('report.detectedAwsServices') || 'Dịch vụ AWS đã phát hiện'}</Typography>
+          <Chip label={`${safeServices.length} ${t('common.totalServices') || 'dịch vụ'}`} size="small" sx={{ fontWeight: 600, bgcolor: 'action.hover' }} />
         </Box>
         <Divider sx={{ mb: 3 }} />
 
-        <Grid container spacing={2}>
-          {services.map((svc) => (
-            <Grid size={{ xs: 12, sm: 6, md: 4 }} key={svc.id}>
-              <Box
-                sx={{
-                  p: 2,
-                  borderRadius: 2,
-                  border: '1px solid',
-                  borderColor: 'divider',
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: 2,
-                  height: '100%',
-                }}
-              >
-                <Box sx={{ mt: 0.5 }}>{getServiceIcon(svc.id)}</Box>
-                <Box>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5 }}>
-                    <Typography variant="body2" fontWeight={700}>{svc.name}</Typography>
-                    <Chip label={t('report.detected')} size="small" color="success" variant="outlined" sx={{ height: 18, fontSize: '0.65rem' }} />
+        {safeServices.length === 0 ? (
+          <Typography variant="body2" color="text.secondary">
+            {t('common.noDataAvailable') || 'No AWS services detected yet.'}
+          </Typography>
+        ) : (
+          <Grid container spacing={2}>
+            {safeServices.map((svc, idx) => {
+              const confString = formatConfidence(svc?.confidence);
+              const confValue = Number.isFinite(Number(svc?.confidence)) 
+                ? (Number(svc.confidence) <= 1 ? Number(svc.confidence) : Number(svc.confidence) / 100)
+                : 0;
+              const color = confValue >= 0.8 ? 'success' : confValue >= 0.5 ? 'warning' : 'error';
+
+              return (
+                <Grid size={{ xs: 12, sm: 6, lg: 12 }} key={svc?.name || idx}>
+                  <Box
+                    sx={{
+                      p: 1.5,
+                      borderRadius: 2,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      bgcolor: 'action.hover',
+                      border: '1px solid',
+                      borderColor: 'divider',
+                      transition: 'background-color 0.2s',
+                      '&:hover': {
+                        bgcolor: 'action.selected'
+                      }
+                    }}
+                  >
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', p: 0.5, bgcolor: 'background.paper', borderRadius: 1.5 }}>
+                        {getServiceIcon()}
+                      </Box>
+                      <Typography variant="body2" fontWeight={700} sx={{ wordBreak: 'break-word' }}>
+                        {svc?.name || 'Unknown Service'}
+                      </Typography>
+                    </Box>
+                    <Chip
+                      label={confString}
+                      size="small"
+                      color={color}
+                      variant="filled"
+                      sx={{ height: 24, fontSize: '0.75rem', fontWeight: 700, borderRadius: 1.5, opacity: 0.9 }}
+                    />
                   </Box>
-                  <Typography variant="caption" color="text.secondary" display="block" sx={{ lineHeight: 1.5 }}>
-                    {svc.role}
-                  </Typography>
-                </Box>
-              </Box>
-            </Grid>
-          ))}
-        </Grid>
+                </Grid>
+              );
+            })}
+          </Grid>
+        )}
       </CardContent>
     </Card>
   );

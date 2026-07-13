@@ -17,6 +17,9 @@ import RecommendationList from '../../features/report/components/RecommendationL
 import RiskSummary from '../../features/report/components/RiskSummary';
 import BestPractices from '../../features/report/components/BestPractices';
 import ReportActions from '../../features/report/components/ReportActions';
+import CostEstimate from '../../features/report/components/CostEstimate';
+import FindingsList from '../../features/report/components/FindingsList';
+import ReportFiles from '../../features/report/components/ReportFiles';
 import useReport from '../../features/report/hooks/useReport';
 import { ROUTES } from '../../constants/routes';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -130,8 +133,13 @@ const ReportPage = () => {
             <AwsServicesList services={report.detectedServices} />
           </Grid>
         </Grid>
+        
+        <CostEstimate costEstimate={report.costEstimate} />
 
         <WellArchitectedSection pillars={report.pillars} />
+        
+        <FindingsList findingsList={report.findingsList} />
+
         <RecommendationList recommendations={report.recommendations} />
 
         <Grid container spacing={2.5} alignItems="stretch">
@@ -142,11 +150,21 @@ const ReportPage = () => {
             <BestPractices bestPractices={report.bestPractices} />
           </Grid>
         </Grid>
+        
+        <ReportFiles reportFiles={report.reportFiles} />
 
         <Box sx={actionsSurfaceSx}>
           <ReportActions
-            onDownload={() => handleDownload(reviewId)}
+            onDownload={() => {
+              const pdfUrl = report?.reportFiles?.reportUrl;
+              if (pdfUrl) {
+                window.open(pdfUrl, "_blank", "noopener,noreferrer");
+              } else {
+                console.warn("PDF download URL is not available.");
+              }
+            }}
             isDownloading={isDownloading}
+            pdfUrl={report?.reportFiles?.reportUrl}
           />
         </Box>
       </Stack>
@@ -234,32 +252,41 @@ const themeScopeSx = {
   color: 'text.primary',
   '& .MuiPaper-root, & .MuiCard-root': {
     backgroundImage: 'none !important',
-    bgcolor: 'background.paper !important',
-    color: 'text.primary !important',
+    bgcolor: (theme) => `${theme.palette.background.paper} !important`,
+    color: (theme) => `${theme.palette.text.primary} !important`,
     border: '1px solid',
-    borderColor: 'divider !important',
+    borderColor: (theme) => `${theme.palette.divider} !important`,
     borderRadius: '18px !important',
     boxShadow: (theme) =>
       theme.palette.mode === 'dark'
         ? '0 18px 54px rgba(0, 0, 0, 0.26)'
         : '0 18px 54px rgba(15, 23, 42, 0.07)',
   },
-  '& .MuiTypography-root': { color: 'text.primary !important' },
-  '& .MuiTypography-colorTextSecondary': { color: 'text.secondary !important' },
-  '& .MuiTypography-colorError': { color: 'error.main !important' },
-  '& .MuiTypography-colorSuccess': { color: 'success.main !important' },
-  '& .MuiTypography-colorPrimary': { color: 'primary.main !important' },
-  '& .MuiAlert-root .MuiTypography-root': { color: 'inherit !important' },
+  '& h1, & h2, & h3, & h4, & h5, & h6, & p': {
+    color: (theme) => `${theme.palette.text.primary} !important`,
+  },
+  '& .MuiTypography-root:not(.MuiTypography-colorSuccess):not(.MuiTypography-colorError):not(.MuiTypography-colorWarning):not(.MuiTypography-colorInfo):not(.MuiTypography-colorPrimary):not(.MuiTypography-colorSecondary):not(.MuiTypography-colorTextSecondary)': {
+    color: (theme) => `${theme.palette.text.primary} !important`,
+  },
+  '& .MuiTypography-colorTextSecondary': {
+    color: (theme) => `${theme.palette.text.secondary} !important`,
+  },
+  '& .MuiBreadcrumbs-root, & .MuiBreadcrumbs-root a': {
+    color: (theme) => `${theme.palette.text.secondary} !important`,
+  },
+  '& .MuiBreadcrumbs-separator': {
+    color: (theme) => `${theme.palette.text.disabled} !important`,
+  },
   '& .MuiButton-root': {
     borderRadius: '12px',
     textTransform: 'none',
     fontWeight: 750,
   },
   '& .MuiChip-root': { fontWeight: 700 },
-  '& .MuiDivider-root': { borderColor: 'divider' },
+  '& .MuiDivider-root': { borderColor: (theme) => `${theme.palette.divider} !important` },
   '& .MuiTableCell-root': {
-    color: 'text.primary !important',
-    borderColor: 'divider !important',
+    color: (theme) => `${theme.palette.text.primary} !important`,
+    borderColor: (theme) => `${theme.palette.divider} !important`,
   },
 };
 

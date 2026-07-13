@@ -94,8 +94,11 @@ const useHistory = () => {
 
   const stats = useMemo(() => ({
     total: allReviews.length,
-    completed: allReviews.filter((r) => r.status === 'COMPLETED').length,
-    processing: allReviews.filter((r) => ['ANALYZING', 'UPLOADING', 'WAITING'].includes(r.status)).length,
+    completed: allReviews.filter((r) => r.status === 'COMPLETED' || r.status === 'REPORT_GENERATED').length,
+    processing: allReviews.filter((r) => [
+      'ANALYZING', 'ANALYZED', 'UPLOADING', 'UPLOADED', 'PROCESSING',
+      'EXTRACTING', 'COST_ESTIMATING', 'GENERATING_REPORT', 'WAITING',
+    ].includes(r.status)).length,
     failed: allReviews.filter((r) => r.status === 'FAILED').length,
   }), [allReviews]);
 
