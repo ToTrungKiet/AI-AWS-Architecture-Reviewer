@@ -73,13 +73,13 @@ const Table = ({
           </TableHead>
           <TableBody>
             {isLoading ? (
-              <TableRow>
+              <TableRow key="loading-row">
                 <TableCell colSpan={columns.length} sx={{ border: 0, p: 0 }}>
                   <LoadingSkeleton variant="table" count={rowsPerPage} />
                 </TableCell>
               </TableRow>
             ) : rows?.length === 0 ? (
-              <TableRow>
+              <TableRow key="empty-row">
                 <TableCell colSpan={columns.length} sx={{ border: 0 }}>
                   <EmptyState
                     title={emptyTitle}

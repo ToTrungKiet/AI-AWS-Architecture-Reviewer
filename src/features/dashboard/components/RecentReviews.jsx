@@ -4,6 +4,7 @@ import CardHeader from '@mui/material/CardHeader';
 import CardContent from '@mui/material/CardContent';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
+import Chip from '@mui/material/Chip';
 import Button from '@mui/material/Button';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
@@ -59,9 +60,9 @@ const RecentReviews = ({ reviews = [], isLoading }) => {
   const { t, currentLanguage } = useLanguage();
   const columns = getColumns(t);
 
-  const renderRow = (row) => (
+  const renderRow = (row, index) => (
     <TableRow
-      key={row.id}
+      key={row.reviewId ?? row.id ?? row.name ?? index}
       hover
       sx={{ '&:last-child td': { border: 0 } }}
     >
@@ -77,7 +78,15 @@ const RecentReviews = ({ reviews = [], isLoading }) => {
         </Typography>
       </TableCell>
       <TableCell>
-        <StatusBadge status={row.status} />
+        {String(row.status).toLowerCase() === 'uploaded' ? (
+          <Chip
+            label={t('status.uploaded') || 'Uploaded'}
+            size="small"
+            sx={{ backgroundColor: '#1d4ed8', color: '#ffffff', fontWeight: 700, borderRadius: 2 }}
+          />
+        ) : (
+          <StatusBadge status={row.status} />
+        )}
       </TableCell>
       <TableCell align="center">
         <ScoreIndicator score={row.score} />

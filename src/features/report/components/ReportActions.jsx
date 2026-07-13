@@ -12,7 +12,7 @@ import { useLanguage } from '../../../contexts/LanguageContext';
  * ReportActions
  * Bottom action bar. Download, Print, and Share are placeholders.
  */
-const ReportActions = ({ onDownload, isDownloading }) => {
+const ReportActions = ({ onDownload, isDownloading, pdfUrl }) => {
   const navigate = useNavigate();
   const { t } = useLanguage();
 
@@ -59,10 +59,10 @@ const ReportActions = ({ onDownload, isDownloading }) => {
           color="primary"
           startIcon={<PictureAsPdfIcon />}
           onClick={onDownload}
-          disabled={isDownloading}
+          disabled={isDownloading || !pdfUrl}
           sx={{ borderRadius: '10px', width: { xs: '100%', sm: 'auto' } }}
         >
-          {isDownloading ? (t('common.downloading') || 'Downloading...') : t('common.downloadPdf')}
+          {isDownloading ? (t('common.downloading') || 'Downloading...') : (pdfUrl ? t('common.downloadPdf') : (t('common.pdfNotReady') || 'PDF chưa sẵn sàng để tải xuống'))}
         </Button>
       </Box>
     </Box>

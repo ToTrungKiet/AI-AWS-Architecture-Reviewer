@@ -15,7 +15,7 @@ const WelcomeBanner = () => {
   return (
     <Card
       sx={{
-        p: { xs: 3, md: 5 },
+        p: { xs: 3, md: 4 },
         borderRadius: 4,
         background: 'linear-gradient(135deg, #1E293B 0%, #0F172A 100%)',
         color: '#FFFFFF',

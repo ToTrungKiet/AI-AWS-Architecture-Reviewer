@@ -18,7 +18,7 @@ const AboutProject = () => {
         <Typography variant="body2" color="text.secondary" fontWeight={600} gutterBottom>
           {t('settings.desc') || 'Description'}
         </Typography>
-        <Typography variant="body1" lineHeight={1.6}>
+        <Typography variant="body1" sx={{ lineHeight: 1.6 }}>
           {t('settings.aboutDescValue') || ABOUT_PROJECT.description}
         </Typography>
       </Box>
@@ -27,7 +27,7 @@ const AboutProject = () => {
         <Typography variant="body2" color="text.secondary" fontWeight={600} gutterBottom>
           {t('settings.purpose') || 'Purpose'}
         </Typography>
-        <Typography variant="body1" lineHeight={1.6}>
+        <Typography variant="body1" sx={{ lineHeight: 1.6 }}>
           {t('settings.aboutPurposeValue') || ABOUT_PROJECT.purpose}
         </Typography>
       </Box>
@@ -36,7 +36,7 @@ const AboutProject = () => {
         <Typography variant="body2" color="text.secondary" fontWeight={600} gutterBottom>
           {t('settings.bedrockRole') || 'Amazon Bedrock Role'}
         </Typography>
-        <Typography variant="body1" lineHeight={1.6}>
+        <Typography variant="body1" sx={{ lineHeight: 1.6 }}>
           {t('settings.aboutBedrockValue') || ABOUT_PROJECT.bedrockRole}
         </Typography>
       </Box>
@@ -45,7 +45,7 @@ const AboutProject = () => {
         <Typography variant="body2" color="text.secondary" fontWeight={600} gutterBottom>
           {t('settings.waRole') || 'Well-Architected Role'}
         </Typography>
-        <Typography variant="body1" lineHeight={1.6}>
+        <Typography variant="body1" sx={{ lineHeight: 1.6 }}>
           {t('settings.aboutWaValue') || ABOUT_PROJECT.wellArchitectedRole}
         </Typography>
       </Box>

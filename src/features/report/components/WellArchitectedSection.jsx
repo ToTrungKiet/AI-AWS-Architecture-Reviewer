@@ -9,14 +9,18 @@ import { useLanguage } from '../../../contexts/LanguageContext';
  */
 const WellArchitectedSection = ({ pillars }) => {
   const { t } = useLanguage();
+  const safePillars = Array.isArray(pillars) ? pillars : [];
+
+  if (safePillars.length === 0) return null;
+
   return (
     <Box>
       <Typography variant="h6" fontWeight={700} gutterBottom sx={{ mb: 2 }}>
         {t('report.wellArchitectedAssessment')}
       </Typography>
       <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-        {pillars.map((pillar) => (
-          <PillarCard key={pillar.id} pillar={pillar} />
+        {safePillars.map((pillar) => (
+          <PillarCard key={pillar?.id || Math.random()} pillar={pillar} />
         ))}
       </Box>
     </Box>

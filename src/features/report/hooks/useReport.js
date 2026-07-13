@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import { useLanguage } from '../../../contexts/LanguageContext';
 import { getReportDetail, downloadReport } from '../../../services/report/reportService';
+import { safeArray, safeObject } from '../../../utils/safeHelpers';
 
 /**
  * useReport — fetches report details from GET /reviews/{reviewId}.
@@ -74,105 +75,107 @@ const useReport = (reviewId) => {
 /**
  * mapApiResponseToReport
  * Maps the flat GET /reviews/{reviewId} API response to the nested structure
- * expected by ReportPage and its child components.
- *
- * If any field is missing from the API (backend still in progress), we provide
- * sensible empty defaults so the UI does not crash.
  */
-const mapApiResponseToReport = (data, language) => {
-  if (!data) return null;
+const mapApiResponseToReport = (review, language) => {
+  if (!review) return null;
+
+  const finalReview = safeObject(review?.finalReview);
+  const wellArchitectedResult = safeObject(review?.wellArchitectedResult);
+  const costResult = safeObject(review?.costResult);
+  const reportFiles = safeObject(review?.reportFiles);
+
+  const detectedServices = safeArray(review?.detectedServices);
+  const bestPractices = safeArray(review?.bestPractices);
+  const risks = safeArray(review?.risks || finalReview?.key_risks);
+  const recommendations = safeArray(review?.recommendations || finalReview?.priority_recommendations);
+
+  let pillarReviews = safeArray(
+    finalReview?.well_architected_assessment?.pillar_reviews ||
+    wellArchitectedResult?.finalReview?.pillar_reviews
+  );
+
+  if (pillarReviews.length === 0 && wellArchitectedResult?.analysisReview?.pillar_scores) {
+    const pScores = safeObject(wellArchitectedResult.analysisReview.pillar_scores);
+    pillarReviews = Object.entries(pScores).map(([pillar, score]) => ({
+      pillar,
+      score
+    }));
+  }
+
+  // Normalize spelling
+  pillarReviews = pillarReviews.map(p => {
+    let name = p.pillar || p.name || 'Unnamed Pillar';
+    if (name === 'Operational Excellent') name = 'Operational Excellence';
+    return { ...p, pillar: name, name };
+  });
+
+  const costBreakdown = safeArray(costResult?.breakdown);
+  const costAiReview = safeObject(costResult?.costAiReview);
+
+  const strengths = safeArray(wellArchitectedResult?.analysisReview?.strengths);
+  const assumptions = safeArray(wellArchitectedResult?.analysisReview?.assumptions);
+  const findings = safeArray(wellArchitectedResult?.analysisReview?.findings);
+  const pillarScores = safeArray(wellArchitectedResult?.analysisReview?.pillar_scores);
+
+  const overallScore =
+    review?.score ??
+    wellArchitectedResult?.overallScore ??
+    finalReview?.well_architected_assessment?.overall_score ??
+    0;
 
   return {
     meta: {
-      reviewId: data.reviewId || '',
-      architectureName: data.architectureType || data.fileName || data.reviewId || '',
-      fileName: data.fileName || '',
-      fileType: data.fileType || '',
-      fileSize: data.fileSize ? formatBytes(data.fileSize) : '',
-      reviewDate: data.uploadDate || data.uploadTime || null,
-      generatedDate: data.completedDate || data.completedTime || null,
-      reportVersion: data.reportVersion || 'v1.0',
-      status: data.status || '',
-      overallScore: data.score ?? 0,
+      reviewId: review.reviewId || '',
+      architectureName: review.architectureType || '',
+      fileName: review.fileName || '',
+      fileSize: review.fileSize || 0,
+      fileType: review.fileType || '',
+      reviewDate: review.uploadDate || review.updatedAt || null,
+      generatedDate: review.completedDate || review.updatedAt || null,
+      reportVersion: 'v1.0',
+      status: review.status || '',
+      s3InputBucket: review.s3InputBucket || '',
+      s3InputKey: review.s3InputKey || '',
+      reportBucket: review.reportBucket || '',
+      diagramImageUrl: review.diagramUrl || review.s3InputPresignedUrl || review.imageUrl || review.inputImageUrl || review.uploadedFileUrl || review.fileUrl || (review.s3InputBucket && review.s3InputKey ? `https://${review.s3InputBucket}.s3.amazonaws.com/${review.s3InputKey}` : null),
     },
-    overallScore: data.score ?? 0,
+    overallScore,
     aiSummary: {
-      overallAssessment: data.aiSummary?.overallAssessment || data.summary || '',
-      strengths: data.aiSummary?.strengths || data.strengths || [],
-      weaknesses: data.aiSummary?.weaknesses || data.weaknesses || [],
+      executive_summary: finalReview.executive_summary || '',
+      architecture_summary: finalReview.architecture_summary || '',
+      conclusion: finalReview.conclusion || '',
+      overall_comment: wellArchitectedResult?.finalReview?.overall_comment || '',
     },
-    detectedServices: (data.detectedServices || []).map((svc, i) => ({
-      id: svc.id || `svc-${i}`,
-      name: svc.name || svc,
-      category: svc.category || 'AWS Service',
-      description: svc.description || '',
-      count: svc.count || 1,
-    })),
-    pillars: mapPillars(data.wellArchitectedResult || {}),
-    recommendations: (data.recommendations || []).map((rec, i) => ({
-      id: rec.id || `rec-${i}`,
-      title: rec.title || '',
-      pillar: rec.pillar || '',
-      priority: rec.priority || 'MEDIUM',
-      description: rec.description || rec.issue || '',
-      impact: rec.impact || rec.expectedImpact || '',
-      effort: rec.effort || '',
-      affects: rec.affects || [],
-    })),
-    risks: (data.risks || []).map((risk, i) => ({
-      id: risk.id || `risk-${i}`,
-      title: risk.title || '',
-      level: risk.level || risk.severity || 'MEDIUM',
-      description: risk.description || '',
-    })),
-    bestPractices: (data.bestPractices || []).map((bp, i) => ({
-      id: bp.id || `bp-${i}`,
-      title: bp.title || '',
-      pillar: bp.pillar || '',
-      description: bp.description || '',
-      implemented: bp.implemented ?? false,
-    })),
+    detectedServices,
+    bestPractices,
+    risks,
+    recommendations,
+    pillars: pillarReviews,
+    costEstimate: {
+      estimatedMonthlyCost: costResult.estimatedMonthlyCost,
+      currency: costResult.currency,
+      pricingMethod: costResult.pricingMethod,
+      importantNote: costResult.importantNote,
+      breakdown: costBreakdown,
+      costAiReview,
+    },
+    findingsList: {
+      strengths,
+      assumptions,
+      findings,
+      pillarScores,
+    },
+    reportFiles: {
+      htmlReportS3Key: review.htmlReportS3Key || reportFiles.htmlReportS3Key || '',
+      pdfReportS3Key: review.pdfReportS3Key || reportFiles.pdfReportS3Key || '',
+      jsonReportS3Key: reportFiles.jsonReportS3Key || '',
+      htmlReportS3Uri: reportFiles.htmlReportS3Uri || '',
+      pdfReportS3Uri: reportFiles.pdfReportS3Uri || '',
+      jsonReportS3Uri: reportFiles.jsonReportS3Uri || '',
+      pdfStatus: reportFiles.pdfStatus || '',
+      reportUrl: review.pdfDownloadUrl || review.pdfReportUrl || review.reportUrl || review.downloadUrl || '',
+    },
   };
-};
-
-const mapPillars = (wellArchitectedResult) => {
-  const pillarKeys = [
-    'operationalExcellence',
-    'security',
-    'reliability',
-    'performanceEfficiency',
-    'costOptimization',
-    'sustainability',
-  ];
-
-  const pillarNames = {
-    operationalExcellence: 'Operational Excellence',
-    security: 'Security',
-    reliability: 'Reliability',
-    performanceEfficiency: 'Performance Efficiency',
-    costOptimization: 'Cost Optimization',
-    sustainability: 'Sustainability',
-  };
-
-  return pillarKeys.map((key) => {
-    const pillar = wellArchitectedResult[key] || {};
-    return {
-      id: key,
-      name: pillarNames[key],
-      score: pillar.score ?? 0,
-      status: pillar.status || 'NOT_ASSESSED',
-      findings: pillar.findings || [],
-      recommendations: pillar.recommendations || [],
-    };
-  });
-};
-
-const formatBytes = (bytes) => {
-  if (!bytes || bytes === 0) return '0 Bytes';
-  const k = 1024;
-  const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
-  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(2))} ${sizes[i]}`;
 };
 
 export default useReport;

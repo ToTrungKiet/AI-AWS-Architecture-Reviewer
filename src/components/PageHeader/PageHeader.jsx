@@ -28,8 +28,8 @@ const PageHeader = ({ title, subtitle, breadcrumbs, action, sx = {} }) => {
         alignItems: { xs: 'flex-start', sm: 'center' },
         flexDirection: { xs: 'column', sm: 'row' },
         justifyContent: 'space-between',
-        gap: 2,
-        mb: 4,
+        gap: 1.5,
+        mb: 3,
         ...sx,
       }}
     >
